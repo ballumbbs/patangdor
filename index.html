@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Patangdor — Gaming, Live Streams & Shorts</title>
+<meta name="description" content="Patangdor by Baljeet Singh — Minecraft, GTA 6 and Call of Duty live streams with Hinglish narration, plus daily YouTube Shorts.">
+<meta property="og:title" content="Patangdor — Gaming, Live Streams & Shorts">
+<meta property="og:description" content="Minecraft, GTA 6 and COD live streams in Hinglish. Subscribe on YouTube, follow on Instagram.">
+<meta property="og:url" content="https://patangdor.com">
+<meta name="theme-color" content="#0b0f1e">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><path d='M50 4 L90 46 L50 96 L10 46 Z' fill='%23ff8a1f'/><path d='M50 4 L50 96 M10 46 L90 46' stroke='%230b0f1e' stroke-width='5'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bungee&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#0b0f1e; --night2:#121833; --card:#171f3f;
+    --saffron:#ff8a1f; --pink:#ff3d81; --teal:#2de1c2; --sky:#6c8cff;
+    --text:#eef1ff; --muted:#a4acd4;
+    --yt:#ff0033; --ig:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:'Outfit',system-ui,sans-serif;background:var(--night);color:var(--text);line-height:1.6;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:50;backdrop-filter:blur(12px);background:rgba(11,15,30,.72);border-bottom:1px solid rgba(255,255,255,.06)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:10px;font-family:'Bungee',cursive;font-size:1.35rem;letter-spacing:1px}
+  .logo svg{width:30px;height:30px;filter:drop-shadow(0 0 8px rgba(255,138,31,.6))}
+  .logo span{background:linear-gradient(90deg,var(--saffron),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .links{display:flex;gap:26px;font-weight:600;font-size:.95rem}
+  .links a{color:var(--muted);transition:color .2s}
+  .links a:hover{color:var(--text)}
+  @media(max-width:720px){.links{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:110px 0 70px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:0;background:
+     radial-gradient(600px 400px at 85% 20%,rgba(255,61,129,.25),transparent 70%),
+     radial-gradient(700px 500px at 10% 90%,rgba(45,225,194,.18),transparent 70%),
+     radial-gradient(500px 350px at 50% 40%,rgba(108,140,255,.15),transparent 70%);}
+  .string{position:absolute;inset:0;pointer-events:none;opacity:.55}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+  @media(max-width:860px){.hero .wrap{grid-template-columns:1fr;text-align:center}.kite-big{order:-1;max-width:220px;margin:0 auto}}
+  .tag{display:inline-flex;align-items:center;gap:8px;padding:6px 14px;border-radius:99px;background:rgba(255,0,51,.12);border:1px solid rgba(255,0,51,.4);font-size:.85rem;font-weight:600;color:#ff7a93;margin-bottom:22px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--yt);box-shadow:0 0 0 0 rgba(255,0,51,.7);animation:pulse 1.6s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(255,0,51,0)}100%{box-shadow:0 0 0 0 rgba(255,0,51,0)}}
+  h1{font-family:'Bungee',cursive;font-size:clamp(3rem,9vw,6.4rem);line-height:.95;letter-spacing:1px}
+  h1 .grad{background:linear-gradient(90deg,var(--saffron),var(--pink) 55%,var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{font-size:1.25rem;color:var(--muted);margin:20px 0 34px;max-width:560px}
+  @media(max-width:860px){.sub{margin-left:auto;margin-right:auto}}
+  .btns{display:flex;gap:14px;flex-wrap:wrap}
+  @media(max-width:860px){.btns{justify-content:center}}
+  .btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:14px;font-weight:800;font-size:1rem;transition:transform .2s,box-shadow .2s}
+  .btn svg{width:22px;height:22px}
+  .btn:hover{transform:translateY(-3px)}
+  .btn-yt{background:var(--yt);box-shadow:0 10px 30px -8px rgba(255,0,51,.6)}
+  .btn-ig{background:var(--ig);box-shadow:0 10px 30px -8px rgba(214,41,118,.6)}
+  .kite-big{animation:float 5s ease-in-out infinite}
+  .kite-big svg{width:100%;height:auto;filter:drop-shadow(0 20px 40px rgba(255,61,129,.35))}
+  @keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-22px) rotate(4deg)}}
+
+  /* SECTIONS */
+  section{padding:90px 0}
+  .eyebrow{font-weight:800;color:var(--teal);letter-spacing:3px;text-transform:uppercase;font-size:.8rem}
+  h2{font-family:'Bungee',cursive;font-size:clamp(2rem,5vw,3rem);margin:8px 0 14px;line-height:1.1}
+  .lead{color:var(--muted);max-width:620px;font-size:1.1rem}
+
+  /* GAMES */
+  .games{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px;margin-top:44px}
+  .game{position:relative;border-radius:22px;padding:30px 26px;background:var(--card);border:1px solid rgba(255,255,255,.07);overflow:hidden;transition:transform .25s,border-color .25s}
+  .game:hover{transform:translateY(-6px);border-color:rgba(255,255,255,.2)}
+  .game::after{content:"";position:absolute;width:180px;height:180px;right:-60px;top:-60px;border-radius:50%;filter:blur(30px);opacity:.45;background:var(--c)}
+  .game .ico{font-size:2.6rem;margin-bottom:14px}
+  .game h3{font-size:1.4rem;font-weight:800;margin-bottom:6px}
+  .game p{color:var(--muted);font-size:.98rem}
+  .pill{display:inline-block;margin-top:16px;padding:5px 12px;border-radius:99px;font-size:.78rem;font-weight:800;background:rgba(255,255,255,.08);color:var(--c2)}
+
+  /* WATCH */
+  .watch{background:linear-gradient(180deg,transparent,var(--night2) 20%,var(--night2) 80%,transparent)}
+  .watch-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:44px}
+  @media(max-width:860px){.watch-grid{grid-template-columns:1fr}}
+  .social{border-radius:24px;padding:34px;display:flex;flex-direction:column;gap:18px;position:relative;overflow:hidden;min-height:300px}
+  .social.yt{background:linear-gradient(140deg,#3a0610,#1a0a14 70%);border:1px solid rgba(255,0,51,.35)}
+  .social.ig{background:linear-gradient(140deg,#2e0d36,#140e2a 70%);border:1px solid rgba(214,41,118,.35)}
+  .social .head{display:flex;align-items:center;gap:16px}
+  .social .badge{width:62px;height:62px;border-radius:18px;display:grid;place-items:center;flex-shrink:0}
+  .social.yt .badge{background:var(--yt)}
+  .social.ig .badge{background:var(--ig)}
+  .social .badge svg{width:34px;height:34px}
+  .social h3{font-size:1.5rem;font-weight:800}
+  .social .handle{color:var(--muted);font-weight:600}
+  .social ul{list-style:none;color:#d6daf5;display:grid;gap:8px}
+  .social li::before{content:"🪁 ";}
+  .social .btn{margin-top:auto;align-self:flex-start}
+  .alt{margin-top:18px;color:var(--muted);text-align:center}
+  .alt a{color:var(--teal);font-weight:700}
+
+  /* SCHEDULE */
+  .sched{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-top:40px}
+  .slot{background:var(--card);border-radius:18px;padding:22px;border-left:5px solid var(--c)}
+  .slot b{display:block;font-size:1.1rem}
+  .slot small{color:var(--muted)}
+
+  /* ABOUT */
+  .about{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center}
+  @media(max-width:720px){.about{grid-template-columns:1fr;text-align:center}.avatar{margin:0 auto}}
+  .avatar{width:170px;height:170px;border-radius:50%;display:grid;place-items:center;font-family:'Bungee',cursive;font-size:3.6rem;background:conic-gradient(var(--saffron),var(--pink),var(--sky),var(--teal),var(--saffron));padding:6px}
+  .avatar div{width:100%;height:100%;border-radius:50%;background:var(--night);display:grid;place-items:center}
+
+  /* CTA */
+  .cta{text-align:center;border-radius:30px;padding:60px 26px;background:linear-gradient(120deg,var(--saffron),var(--pink) 60%,var(--sky));color:#fff}
+  .cta h2{color:#fff}
+  .cta p{font-size:1.15rem;opacity:.95;margin-bottom:28px}
+  .cta .btns{justify-content:center}
+  .cta .btn{background:#fff;color:var(--night)}
+  .cta .btn.ghost{background:rgba(0,0,0,.25);color:#fff}
+
+  footer{padding:40px 0;text-align:center;color:var(--muted);font-size:.9rem;border-top:1px solid rgba(255,255,255,.06);margin-top:60px}
+  footer .icons{display:flex;gap:14px;justify-content:center;margin-bottom:14px}
+  footer .icons a{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--card);transition:background .2s}
+  footer .icons a:hover{background:#232c57}
+  footer .icons svg{width:22px;height:22px}
+
+  .reveal{opacity:0;transform:translateY(30px);transition:opacity .7s,transform .7s}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){.kite-big,.dot{animation:none}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<!-- reusable icons -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-yt" viewBox="0 0 24 24"><path fill="#fff" d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><path fill="#fff" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 3.9 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zM12 0C8.7 0 8.3 0 7.1.1 2.7.3.3 2.7.1 7.1 0 8.3 0 8.7 0 12s0 3.7.1 4.9c.2 4.4 2.6 6.8 7 7 1.2.1 1.6.1 4.9.1s3.7 0 4.9-.1c4.4-.2 6.8-2.6 7-7 .1-1.2.1-1.6.1-4.9s0-3.7-.1-4.9c-.2-4.4-2.6-6.8-7-7C15.7 0 15.3 0 12 0zm0 5.8a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9z"/></symbol>
+  <symbol id="i-kite" viewBox="0 0 100 120">
+    <defs><linearGradient id="kg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff8a1f"/><stop offset=".55" stop-color="#ff3d81"/><stop offset="1" stop-color="#6c8cff"/></linearGradient></defs>
+    <path d="M50 2 L94 46 L50 100 L6 46 Z" fill="url(#kg)"/>
+    <path d="M50 2 L50 100 M6 46 L94 46" stroke="#0b0f1e" stroke-width="3"/>
+    <path d="M50 100 q-6 8 0 14 q6 6 -2 14" stroke="#2de1c2" stroke-width="2.5" fill="none"/>
+  </symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><svg><use href="#i-kite"/></svg><span>PATANGDOR</span></a>
+    <div class="links">
+      <a href="#games">Games</a>
+      <a href="#watch">Watch</a>
+      <a href="#schedule">Schedule</a>
+      <a href="#about">About</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <svg class="string" viewBox="0 0 1440 900" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M-20 820 C 300 700, 500 860, 800 600 S 1200 300, 1180 230" stroke="url(#sg)" stroke-width="2" fill="none" stroke-dasharray="6 8"/>
+    <defs><linearGradient id="sg"><stop offset="0" stop-color="#2de1c2" stop-opacity="0"/><stop offset="1" stop-color="#2de1c2"/></linearGradient></defs>
+  </svg>
+  <div class="wrap">
+    <div>
+      <div class="tag"><span class="dot"></span> GTA 6 journey — live on YouTube</div>
+      <h1>Udd chalo<br><span class="grad">Patangdor</span> ke saath</h1>
+      <p class="sub">Minecraft, GTA 6 aur Call of Duty — live streams with full Hinglish narration, plus fresh Shorts every week. Gaming jo dil se ho. 🪁</p>
+      <div class="btns">
+        <a class="btn btn-yt" href="https://www.youtube.com/@patangdor6597?sub_confirmation=1" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>Subscribe on YouTube</a>
+        <a class="btn btn-ig" href="https://www.instagram.com/baljeet.wagha/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Follow on Instagram</a>
+      </div>
+    </div>
+    <div class="kite-big"><svg viewBox="0 0 100 130"><use href="#i-kite"/></svg></div>
+  </div>
+</header>
+
+<section id="games">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">What we play</div>
+      <h2>Games on the channel</h2>
+      <p class="lead">Har game ek safar hai. Pick your favourite and jump into the stream.</p>
+    </div>
+    <div class="games">
+      <a class="game reveal" style="--c:#ff3d81;--c2:#ff8fb5" href="https://www.youtube.com/@patangdor6597/streams" target="_blank" rel="noopener">
+        <div class="ico">🌆</div><h3>GTA 6</h3>
+        <p>Vice City ki galiyon se live — the full story, from launch day onwards, as an ongoing journey.</p>
+        <span class="pill">LIVE SERIES</span>
+      </a>
+      <a class="game reveal" style="--c:#2de1c2;--c2:#7ff2dd" href="https://www.youtube.com/@patangdor6597/shorts" target="_blank" rel="noopener">
+        <div class="ico">⛏️</div><h3>Minecraft</h3>
+        <p>Java Edition survival — beginner se pro tak. Builds, fails, and lots of fun in Shorts and streams.</p>
+        <span class="pill">SHORTS + LIVE</span>
+      </a>
+      <a class="game reveal" style="--c:#ff8a1f;--c2:#ffbe80" href="https://www.youtube.com/@patangdor6597/videos" target="_blank" rel="noopener">
+        <div class="ico">🎖️</div><h3>Call of Duty 4</h3>
+        <p>Modern Warfare campaign, story narrated in Hinglish — mission by mission, full josh.</p>
+        <span class="pill">CAMPAIGN</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section id="watch" class="watch">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">Join the crew</div>
+      <h2>Watch & follow</h2>
+      <p class="lead">Streams and Shorts on YouTube, behind-the-scenes and updates on Instagram.</p>
+    </div>
+    <div class="watch-grid">
+      <div class="social yt reveal">
+        <div class="head">
+          <div class="badge"><svg><use href="#i-yt"/></svg></div>
+          <div><h3>YouTube</h3><div class="handle">@patangdor6597</div></div>
+        </div>
+        <ul>
+          <li>Live gameplay streams</li>
+          <li>Minecraft Shorts</li>
+          <li>Hinglish story narration</li>
+        </ul>
+        <a class="btn btn-yt" href="https://www.youtube.com/@patangdor6597?sub_confirmation=1" target="_blank" rel="noopener"><svg><use href="#i-yt"/></svg>Subscribe</a>
+      </div>
+      <div class="social ig reveal">
+        <div class="head">
+          <div class="badge"><svg><use href="#i-ig"/></svg></div>
+          <div><h3>Instagram</h3><div class="handle">@baljeet.wagha</div></div>
+        </div>
+        <ul>
+          <li>Stream announcements</li>
+          <li>Reels & highlights</li>
+          <li>Behind the scenes</li>
+        </ul>
+        <a class="btn btn-ig" href="https://www.instagram.com/baljeet.wagha/" target="_blank" rel="noopener"><svg><use href="#i-ig"/></svg>Follow</a>
+      </div>
+    </div>
+    <p class="alt reveal">Also check out my second channel <a href="https://www.youtube.com/@iniminawo" target="_blank" rel="noopener">ini mina wo →</a></p>
+  </div>
+</section>
+
+<section id="schedule">
+  <div class="wrap">
+    <div class="reveal">
+      <div class="eyebrow">When to tune in</div>
+      <h2>Stream schedule</h2>
+      <p class="lead">Turn on the 🔔 on YouTube so you never miss a live.</p>
+    </div>
+    <div class="sched">
+      <div class="slot reveal" style="--c:#ff3d81"><b>GTA 6 Live</b><small>Regular sessions · IST</small></div>
+      <div class="slot reveal" style="--c:#2de1c2"><b>Minecraft</b><small>Shorts + live builds</small></div>
+      <div class="slot reveal" style="--c:#ff8a1f"><b>COD 4 Campaign</b><small>Story streams</small></div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about reveal">
+    <div class="avatar"><div>BS</div></div>
+    <div>
+      <div class="eyebrow">The guy behind the kite</div>
+      <h2>Hi, I'm Baljeet 👋</h2>
+      <p class="lead">Patangdor is my gaming corner — just like a kite string, it keeps flying higher with every viewer. I stream the games I love, explain the story in simple Hinglish, and have fun with the community in chat. Aao, saath mein khelte hain!</p>
+      <p class="lead" style="margin-top:12px">I also run <a href="https://wandererguy.in" target="_blank" rel="noopener" style="color:var(--teal);font-weight:700">wandererguy.in</a> — my travel site.</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="cta reveal">
+      <h2>Patang udni chahiye! 🪁</h2>
+      <p>Subscribe, like, share — har support se dor aur lambi hoti hai.</p>
+      <div class="btns">
+        <a class="btn" href="https://www.youtube.com/@patangdor6597?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe now</a>
+        <a class="btn ghost" href="https://www.instagram.com/baljeet.wagha/" target="_blank" rel="noopener">Follow on Instagram</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="icons">
+      <a href="https://www.youtube.com/@patangdor6597" target="_blank" rel="noopener" aria-label="YouTube"><svg><use href="#i-yt"/></svg></a>
+      <a href="https://www.instagram.com/baljeet.wagha/" target="_blank" rel="noopener" aria-label="Instagram"><svg><use href="#i-ig"/></svg></a>
+    </div>
+    © <span id="yr"></span> Patangdor · patangdor.com
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
